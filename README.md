@@ -36,6 +36,18 @@ Therefore, it is currently possible to use RubyTexxtMeshPro as is.
 
 # Disruptive change
 
+### ver 1.3.1
+
+[Ja]
+修正 : RTL の `BASE_NO_OVERRAP_RUBY_ALIGNMENT` でルビが重なる問題。該当するテキストの表示位置が変わります。
+修正 : Prefab の初回インポート時に `OnValidate()` で `NullReferenceException` が発生する問題。
+修正 : Unity 6.7 でコンパイルエラー(CS1061)になる問題。Unity 6.7 以降では `Enable RTL Editor` の代わりに Extra Settings の `Text Direction` を使用します。
+
+[En]
+Fixed : Ruby overlap in RTL text with `BASE_NO_OVERRAP_RUBY_ALIGNMENT`. The layout of such text changes.
+Fixed : `NullReferenceException` in `OnValidate()` while prefabs are imported for the first time.
+Fixed : Compile error (CS1061) on Unity 6.7. The `Enable RTL Editor` toggle is replaced by `Text Direction` in Extra Settings on Unity 6.7 or later.
+
 ### ver 1.2
 
 [Ja]
@@ -95,7 +107,7 @@ In this case, the dependency information for TextMeshPro 3.0.6 is retained, so i
 
 Unity > Window > PackageManager > + > Add package from git url... > Add the following
 
-`https://github.com/jp-netsis/RubyTextMeshPro.git?path=/Assets/RubyTextMeshPro#v1.2.0`
+`https://github.com/jp-netsis/RubyTextMeshPro.git?path=/Assets/RubyTextMeshPro#v1.3.1`
 
 ## 2. Copy Source Only
 
