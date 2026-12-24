@@ -22,9 +22,9 @@ UnityVer:6000.7.1f1(LTS)
 UGUI:2.7.0
 ```
 
-Versions prior to Unity6 should use the `v1.3.0` tag.
+Versions prior to Unity6 should use the `v1.3.1` tag.
 
-It is possible to install `v1.3.0` in Unity6, but it is not recommended because package.json contains dependency information on the old `TextMeshPro v3.0.6`.
+It is possible to install `v1.3.1` in Unity6, but it is not recommended because package.json contains dependency information on the old `TextMeshPro v3.0.6`.
 
 # Changes
 
