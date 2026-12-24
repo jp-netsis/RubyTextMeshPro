@@ -8,7 +8,9 @@ namespace TMPro.EditorUtilities
     public class RubyTMP_EditorPanelUI : TMP_EditorPanelUI
     {
         //Labels and Tooltips
+#if !UNITY_6000_7_OR_NEWER
         private static readonly GUIContent RTL_TOGGLE_LABEL = new GUIContent("Enable RTL Editor", "Reverses text direction and allows right to left editing.");
+#endif
         private static readonly GUIContent STYLE_LABEL = new GUIContent("Text Style", "The style from a style sheet to be applied to the text.");
 
         private SerializedProperty uneditedText;
@@ -81,6 +83,7 @@ namespace TMPro.EditorUtilities
             }
             else
             {
+#if !UNITY_6000_7_OR_NEWER
                 // Display RTL Toggle
                 float labelWidth = EditorGUIUtility.labelWidth;
                 EditorGUIUtility.labelWidth = 110f;
@@ -88,6 +91,9 @@ namespace TMPro.EditorUtilities
                 this.m_IsRightToLeftProp.boolValue = EditorGUI.Toggle(new Rect(rect.width - 120, rect.y + 3, 130, 20), RubyTMP_EditorPanelUI.RTL_TOGGLE_LABEL, this.m_IsRightToLeftProp.boolValue);
 
                 EditorGUIUtility.labelWidth = labelWidth;
+#else
+                // The RTL toggle was replaced by "Text Direction", which base.DrawExtraSettings() draws.
+#endif
 
                 EditorGUI.BeginChangeCheck();
                 EditorGUILayout.PropertyField(this.uneditedText);
@@ -97,7 +103,7 @@ namespace TMPro.EditorUtilities
                     this.m_HavePropertiesChanged = true;
                 }
 
-                if (this.m_IsRightToLeftProp.boolValue)
+                if (this.m_TextComponent.isRightToLeftText)
                 {
                     // Copy source text to RTL string
                     this.m_RtlText = string.Empty;
@@ -153,7 +159,7 @@ namespace TMPro.EditorUtilities
                 EditorGUILayout.LabelField("Convert Text");
                 EditorGUILayout.SelectableLabel(this.m_TextProp.stringValue, EditorStyles.textArea, GUILayout.Height(EditorGUI.GetPropertyHeight(this.uneditedText) - EditorGUIUtility.singleLineHeight), GUILayout.ExpandHeight(true));
 
-                if (this.m_IsRightToLeftProp.boolValue)
+                if (this.m_TextComponent.isRightToLeftText)
                 {
                     string rtlText = string.Empty;
                     string sourceText = this.m_TextProp.stringValue;

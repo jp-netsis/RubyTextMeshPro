@@ -1,6 +1,6 @@
 {
   "name": "jp.netsis.rubytmp",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "displayName": "Ruby Text Mesh Pro",
   "description": "Extension to add furigana(ruby) tags to TextMeshPro.",
   "unity": "6000.0",
