@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 0
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
@@ -38,13 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -67,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -98,14 +94,13 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 0}
-  m_LightingSettings: {fileID: 4890085278179872738, guid: c7c6346c79c29ce478a8ad7f9469572b,
-    type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: c7c6346c79c29ce478a8ad7f9469572b, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_BuildSettings:
-    serializedVersion: 2
+    serializedVersion: 3
     agentTypeID: 0
     agentRadius: 0.5
     agentHeight: 2
@@ -118,7 +113,7 @@ NavMeshSettings:
     cellSize: 0.16666667
     manualTileSize: 0
     tileSize: 256
-    accuratePlacement: 0
+    buildHeightMesh: 0
     maxJobWorkers: 0
     preserveTilesOutsideBounds: 0
     debug:
@@ -151,9 +146,17 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5955910}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
+  serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &5955912
@@ -173,6 +176,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -194,9 +202,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &5955913
 MeshFilter:
@@ -213,13 +223,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5955910}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.7, y: 21.6, z: 100}
   m_LocalScale: {x: 1000, y: 1000, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &17885645
 GameObject:
@@ -259,11 +269,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=-90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=18.025></nobr>\u306F\n<nobr><space=8.975002>\u96E3<space=-45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset></nobr>\u3057\u3044"
-  m_isRightToLeft: 0
+  m_text: "<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-44.975></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=-90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=18.025></nobr>\u306F\n<nobr><space=8.975002>\u96E3<space=-45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset><space=-8.975002></nobr>\u3057\u3044"
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -298,20 +307,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -332,12 +345,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 17885649}
   m_maskType: 0
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!23 &17885649
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -355,6 +368,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -376,9 +394,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!224 &17885650
 RectTransform:
@@ -387,6 +407,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17885645}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -394,7 +415,6 @@ RectTransform:
   m_Children:
   - {fileID: 1495977471}
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -427,6 +447,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 122205561}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -434,7 +455,6 @@ RectTransform:
   m_Children:
   - {fileID: 1715103198}
   m_Father: {fileID: 1379324600}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -562,10 +582,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: '- Alignment Bottom Right -'
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -600,20 +619,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -651,6 +674,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -672,9 +700,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!224 &205826045
 RectTransform:
@@ -683,13 +713,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 205826040}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -721,13 +751,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 483281304}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 553223059}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -755,10 +785,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<nobr>\u65E5\u672C\u8A9E<space=-60.0075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=12.0025></nobr>"
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -793,20 +822,24 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -824,12 +857,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!222 &483281307
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -864,6 +897,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 553223058}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -871,7 +905,6 @@ RectTransform:
   m_Children:
   - {fileID: 483281305}
   m_Father: {fileID: 1379324600}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -986,6 +1019,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 662388533}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -993,7 +1027,6 @@ RectTransform:
   m_Children:
   - {fileID: 886273650}
   m_Father: {fileID: 1379324600}
-  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1107,15 +1140,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
   m_Enabled: 1
-  serializedVersion: 10
+  serializedVersion: 13
   m_Type: 1
-  m_Shape: 0
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
+  m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -1159,8 +1191,12 @@ Light:
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
-  m_ShadowRadius: 0
+  m_ForceVisible: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!4 &705507995
 Transform:
   m_ObjectHideFlags: 0
@@ -1168,13 +1204,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 705507993}
+  serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
 --- !u!1 &886273649
 GameObject:
@@ -1201,13 +1237,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 886273649}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 662388534}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -1235,10 +1271,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<nobr><space=29.9975>\u86DE<space=-54.0075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-29.9975></nobr>"
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1273,20 +1308,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -1304,12 +1343,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!222 &886273652
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1358,9 +1397,17 @@ Camera:
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
   m_SensorSize: {x: 36, y: 24}
   m_LensShift: {x: 0, y: 0}
-  m_FocalLength: 50
   m_NormalizedViewPortRect:
     serializedVersion: 2
     x: 0
@@ -1394,13 +1441,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1, z: -100}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &974597311
 GameObject:
@@ -1428,13 +1475,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 974597311}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 40, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1751525107}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &974597313
 MeshCollider:
@@ -1444,9 +1491,17 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 974597311}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 4
+  serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
@@ -1467,6 +1522,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1488,9 +1548,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &974597315
 MeshFilter:
@@ -1526,6 +1588,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1042770534}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1533,7 +1596,6 @@ RectTransform:
   m_Children:
   - {fileID: 1225610760}
   m_Father: {fileID: 1379324600}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1661,10 +1723,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: '- Alignment Left Top -'
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1699,20 +1760,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -1750,6 +1815,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1771,9 +1841,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!224 &1210050164
 RectTransform:
@@ -1782,13 +1854,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1210050159}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1820,13 +1892,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1225610759}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1042770535}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -1854,10 +1926,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<nobr>\u65E5\u672C\u8A9E<space=-60.0075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=12.0025></nobr>"
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1892,20 +1963,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -1923,12 +1998,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!222 &1225610762
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1962,6 +2037,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1263688733}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -1969,7 +2045,6 @@ RectTransform:
   m_Children:
   - {fileID: 1776083442}
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1996,11 +2071,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=-18.025></nobr>\u306F\n<nobr><space=-8.975002>\u96E3<space=45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset></nobr>\u3057\u3044"
-  m_isRightToLeft: 1
+  m_text: "<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=44.975></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=-18.025></nobr>\u306F\n<nobr><space=-8.975002>\u96E3<space=45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset><space=8.975002></nobr>\u3057\u3044"
+  m_TextDirection: 1
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2035,20 +2109,24 @@ MonoBehaviour:
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -2069,12 +2147,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 1263688737}
   m_maskType: 0
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!23 &1263688737
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2092,6 +2170,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2113,9 +2196,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1300855016
 GameObject:
@@ -2142,6 +2227,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1300855016}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2149,7 +2235,6 @@ RectTransform:
   m_Children:
   - {fileID: 1750721062}
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2176,11 +2261,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=-90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=18.025></nobr>\u306F\n<nobr><space=8.975002>\u96E3<space=-45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset></nobr>\u3057\u3044"
-  m_isRightToLeft: 0
+  m_text: "<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-44.975></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=-90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=18.025></nobr>\u306F\n<nobr><space=8.975002>\u96E3<space=-45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset><space=-8.975002></nobr>\u3057\u3044"
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2215,20 +2299,24 @@ MonoBehaviour:
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -2249,12 +2337,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 1300855021}
   m_maskType: 0
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!23 &1300855021
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2272,6 +2360,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2293,9 +2386,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1379324596
 GameObject:
@@ -2373,7 +2468,10 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
@@ -2384,6 +2482,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1379324596}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
@@ -2396,7 +2495,6 @@ RectTransform:
   - {fileID: 1554419664}
   - {fileID: 1387123776}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -2429,6 +2527,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1387123775}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2436,7 +2535,6 @@ RectTransform:
   m_Children:
   - {fileID: 1547119846}
   m_Father: {fileID: 1379324600}
-  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2550,13 +2648,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1426590297}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1554419664}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -2584,10 +2682,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<nobr><space=29.9975>\u86DE<space=-54.0075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-29.9975></nobr>"
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2622,20 +2719,24 @@ MonoBehaviour:
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -2653,12 +2754,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!222 &1426590300
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2692,6 +2793,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495209903}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -2699,7 +2801,6 @@ RectTransform:
   m_Children:
   - {fileID: 1640633664}
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2726,11 +2827,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\u306B\u3088\u308B<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=-90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=18.025></nobr>\u306F\n<nobr><space=8.975002>\u96E3<space=-45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset></nobr>\u3057\u3044"
-  m_isRightToLeft: 0
+  m_text: "<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-44.975></nobr>\u306B\u3088\u308B<nobr><space=44.975>\u86DE<space=-81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-44.975></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=-90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=18.025></nobr>\u306F\n<nobr><space=8.975002>\u96E3<space=-45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset><space=-8.975002></nobr>\u3057\u3044"
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2765,20 +2865,24 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -2799,12 +2903,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 1495209907}
   m_maskType: 0
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\u306B\u3088\u308B<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\u306B\u3088\u308B<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!23 &1495209907
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2822,6 +2926,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2843,9 +2952,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1495977470
 GameObject:
@@ -2873,13 +2984,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495977470}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 40, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 17885650}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1495977472
 MeshCollider:
@@ -2889,9 +3000,17 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1495977470}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 4
+  serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
@@ -2912,6 +3031,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2933,9 +3057,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1495977474
 MeshFilter:
@@ -2971,13 +3097,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1502627489}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 40, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1970519198}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1502627491
 MeshCollider:
@@ -2987,9 +3113,17 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1502627489}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 4
+  serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
@@ -3010,6 +3144,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3031,9 +3170,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1502627493
 MeshFilter:
@@ -3068,13 +3209,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1547119845}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1387123776}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -3102,10 +3243,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<nobr>\u65E5\u672C\u8A9E<space=-60.0075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=12.0025></nobr>"
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3140,20 +3280,24 @@ MonoBehaviour:
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -3171,12 +3315,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!222 &1547119848
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3211,6 +3355,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1554419663}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -3218,7 +3363,6 @@ RectTransform:
   m_Children:
   - {fileID: 1426590298}
   m_Father: {fileID: 1379324600}
-  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3333,13 +3477,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1640633663}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 40, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1495209904}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1640633665
 MeshCollider:
@@ -3349,9 +3493,17 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1640633663}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 4
+  serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
@@ -3372,6 +3524,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3393,9 +3550,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1640633667
 MeshFilter:
@@ -3444,10 +3603,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: '- Alignment Center -'
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3482,20 +3640,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -3533,6 +3695,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3554,9 +3721,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!224 &1670073688
 RectTransform:
@@ -3565,13 +3734,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1670073683}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -3603,13 +3772,13 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1715103197}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 122205562}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -3637,10 +3806,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "<nobr><space=29.9975>\u86DE<space=-54.0075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=-29.9975></nobr>"
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3675,20 +3843,24 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 1
   m_isCullingEnabled: 0
@@ -3706,12 +3878,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!222 &1715103200
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3746,13 +3918,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1750721061}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 40, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1300855017}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1750721063
 MeshCollider:
@@ -3762,9 +3934,17 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1750721061}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 4
+  serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
@@ -3785,6 +3965,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3806,9 +3991,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1750721065
 MeshFilter:
@@ -3856,11 +4043,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\u306B\u3088\u308B<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=-18.025></nobr>\u306F\n<nobr><space=-8.975002>\u96E3<space=45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset></nobr>\u3057\u3044"
-  m_isRightToLeft: 1
+  m_text: "<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=44.975></nobr>\u306B\u3088\u308B<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=44.975></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=-18.025></nobr>\u306F\n<nobr><space=-8.975002>\u96E3<space=45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset><space=8.975002></nobr>\u3057\u3044"
+  m_TextDirection: 1
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3895,20 +4081,24 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -3929,12 +4119,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 1751525106}
   m_maskType: 0
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\u306B\u3088\u308B<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\u306B\u3088\u308B<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!23 &1751525106
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -3952,6 +4142,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -3973,9 +4168,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!224 &1751525107
 RectTransform:
@@ -3984,6 +4181,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1751525102}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -3991,7 +4189,6 @@ RectTransform:
   m_Children:
   - {fileID: 974597312}
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -4024,13 +4221,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1776083441}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 40, y: 24, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1263688734}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1776083443
 MeshCollider:
@@ -4040,9 +4237,17 @@ MeshCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1776083441}
   m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
   m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 4
+  serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
@@ -4063,6 +4268,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4084,9 +4294,11 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1776083445
 MeshFilter:
@@ -4119,6 +4331,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1829786981}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -4134,7 +4347,6 @@ Transform:
   - {fileID: 1300855017}
   - {fileID: 1263688734}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1884808182
 GameObject:
@@ -4166,13 +4378,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
   m_HorizontalAxis: Horizontal
   m_VerticalAxis: Vertical
   m_SubmitButton: Submit
   m_CancelButton: Cancel
   m_InputActionsPerSecond: 10
   m_RepeatDelay: 0.5
-  m_ForceModuleActive: 0
 --- !u!114 &1884808184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4195,13 +4407,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1884808182}
+  serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1970519197
 GameObject:
@@ -4228,6 +4440,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1970519197}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -4235,7 +4448,6 @@ RectTransform:
   m_Children:
   - {fileID: 1502627490}
   m_Father: {fileID: 1829786982}
-  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -4262,11 +4474,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=-18.025></nobr>\u306F\n<nobr><space=-8.975002>\u96E3<space=45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset></nobr>\u3057\u3044"
-  m_isRightToLeft: 1
+  m_text: "<nobr><space=-44.975>\u86DE<space=81.075><voffset=1em><size=50%>\u304A\u305F\u307E\u3058\u3083\u304F\u3057</size></voffset><space=44.975></nobr>\n<nobr>\u65E5\u672C\u8A9E<space=90.075><voffset=1em><size=50%>\u306B\u307B\u3093\u3054</size></voffset><space=-18.025></nobr>\u306F\n<nobr><space=-8.975002>\u96E3<space=45.075><voffset=1em><size=50%>\u3080\u305A\u304B</size></voffset><space=8.975002></nobr>\u3057\u3044"
+  m_TextDirection: 1
   m_fontAsset: {fileID: 11400000, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
-  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773,
-    type: 2}
+  m_sharedMaterial: {fileID: 21381304732451086, guid: db53a6634799ff6409d4511bb53b7773, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4301,20 +4512,24 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_enableWordWrapping: 1
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0
@@ -4335,12 +4550,12 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 1970519201}
   m_maskType: 0
-  rubyVerticalOffset: 1em
-  rubyScale: 0.5
-  rubyShowType: 0
-  allVCompensationRuby: 0
-  allVCompensationRubyLineHeight: 1.945em
-  m_uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyVerticalOffset: 1em
+  _rubyScale: 0.5
+  _rubyLineHeight: 
+  _uneditedText: "<ruby=\u304A\u305F\u307E\u3058\u3083\u304F\u3057>\u86DE</ruby>\n<ruby=\u306B\u307B\u3093\u3054>\u65E5\u672C\u8A9E</ruby>\u306F\n<ruby=\u3080\u305A\u304B>\u96E3</ruby>\u3057\u3044"
+  _rubyShowType: 0
+  _rubyMargin: 10
 --- !u!23 &1970519201
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -4358,6 +4573,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -4379,7 +4599,19 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 963194228}
+  - {fileID: 705507995}
+  - {fileID: 1884808185}
+  - {fileID: 5955914}
+  - {fileID: 1829786982}
+  - {fileID: 1379324600}

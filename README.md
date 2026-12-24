@@ -17,6 +17,9 @@ I checked Unity and UGUI(com.unity.ugui) Version are below.
 ```
 UnityVer:6000.0.23f1(LTS)
 UGUI:2.0.0
+
+UnityVer:6000.7.1f1(LTS)
+UGUI:2.7.0
 ```
 
 Versions prior to Unity6 should use the `v1.3.0` tag.
@@ -24,6 +27,14 @@ Versions prior to Unity6 should use the `v1.3.0` tag.
 It is possible to install `v1.3.0` in Unity6, but it is not recommended because package.json contains dependency information on the old `TextMeshPro v3.0.6`.
 
 # Changes
+
+## ver 2.2.1
+
+Fixed : Compile error (CS1061) on Unity 6.7. The `Enable RTL Editor` toggle is replaced by `Text Direction` in Extra Settings on Unity 6.7 or later.
+
+Fixed : `NullReferenceException` in `OnValidate()` while prefabs are imported for the first time.
+
+Fixed : Sorting Order was set to the Sorting Layer ID when creating a `RubyTextMeshPro` object with a default Preset.
 
 ## ver 2.2
 
@@ -117,9 +128,9 @@ There is a way to install from GitHub.
 
 Unity > Window > PackageManager > + > Add package from git url... > Add the following
 
-+ `https://github.com/jp-netsis/RubyTextAbstractions.git?path=/RubyTextAbstractions/PackageData#v0.2.0`
++ `https://github.com/jp-netsis/RubyTextAbstractions.git?path=/RubyTextAbstractions/PackageData#v0.3.0`
 
-+ `https://github.com/jp-netsis/RubyTextMeshPro.git?path=/Assets/RubyTextMeshPro#v2.1.0`
++ `https://github.com/jp-netsis/RubyTextMeshPro.git?path=/Assets/RubyTextMeshPro#v2.2.1`
 
 ## 2. Copy Source Only
 

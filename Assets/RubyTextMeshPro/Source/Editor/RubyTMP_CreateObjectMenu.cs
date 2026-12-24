@@ -61,8 +61,12 @@ namespace TMPro.EditorUtilities
                         type.GetField("_SortingLayerID", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!;
                     int sortingLayerId = (int)sortingLayerIdFieldInfo.GetValue(textComponent);
 
+                    FieldInfo sortingOrderFieldInfo =
+                        type.GetField("_SortingOrder", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)!;
+                    int sortingOrder = (int)sortingOrderFieldInfo.GetValue(textComponent);
+
                     textComponent.renderer.sortingLayerID = sortingLayerId;
-                    textComponent.renderer.sortingOrder = sortingLayerId;
+                    textComponent.renderer.sortingOrder = sortingOrder;
                 }
 
                 if (TMP_Settings.autoSizeTextContainer)
@@ -374,7 +378,7 @@ namespace TMPro.EditorUtilities
 
         private static void CreateEventSystem(bool select, GameObject parent = null)
         {
-            EventSystem eventSystem = Object.FindFirstObjectByType<EventSystem>();
+            EventSystem eventSystem = Object.FindAnyObjectByType<EventSystem>();
 
             if (eventSystem == null)
             {
