@@ -9,7 +9,7 @@
   "licensesUrl": "https://github.com/jp-netsis/RubyTextMeshPro/blob/main/LICENSE",
   "dependencies": {
     "com.unity.ugui": "2.0.0",
-    "jp.netsis.rubytext.abstractions": "0.3.0"
+    "jp.netsis.rubytext.abstractions": "0.3.1"
  },
  "samples": [
    {

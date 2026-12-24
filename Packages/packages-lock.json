@@ -91,11 +91,11 @@
       }
     },
     "jp.netsis.rubytext.abstractions": {
-      "version": "https://github.com/jp-netsis/RubyTextAbstractions.git?path=/RubyTextAbstractions/PackageData#v0.3.0",
+      "version": "https://github.com/jp-netsis/RubyTextAbstractions.git?path=/RubyTextAbstractions/PackageData#v0.3.1",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "63f52d9f5a926b2fa3ffb05b19a2eebb5b23a04d"
+      "hash": "f7dab1303629e9d1757be52618730a58c5f2dde8"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
