@@ -244,7 +244,11 @@ namespace TMPro.EditorUtilities
 
         private static void CreateEventSystem(bool select, GameObject parent = null)
         {
+#if UNITY_2023_1_OR_NEWER
+            EventSystem eventSystem = Object.FindAnyObjectByType<EventSystem>();
+#else
             EventSystem eventSystem = Object.FindObjectOfType<EventSystem>();
+#endif
 
             if (eventSystem == null)
             {

@@ -57,7 +57,7 @@ namespace TMPro
                     {
                         string unmatchPart = str.Substring(lastMatchIndex, match.Index - lastMatchIndex);
                         float unmatchTextW = targetRubyText.GetPreferredValues(unmatchPart).x;
-                        currentTextW += unmatchTextW;
+                        currentTextW += dir * unmatchTextW;
                         stringBuilder.Append(unmatchPart);
                     }
 
@@ -151,10 +151,10 @@ namespace TMPro
                     stringBuilder.Value.Clear();
                     float rubyCurrentTextOffsetW = currentTextW + (baseTextDirW + rubyTextOffset) - rubyCurrentTextW;
 
-                    if (0f > rubyCurrentTextOffsetW)
+                    if (dir * rubyCurrentTextOffsetW < 0f)
                     {
                         stringBuilder.Value.Append($"<space={-rubyCurrentTextOffsetW}>");
-                        rubyCurrentTextW = rubyCurrentTextW + rubyTextDirW + targetRubyText.rubyMargin;
+                        rubyCurrentTextW = rubyCurrentTextW + rubyTextDirW + dir * targetRubyText.rubyMargin;
                         currentTextW += -rubyCurrentTextOffsetW;
                     }
                     else
