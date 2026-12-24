@@ -63,6 +63,13 @@ namespace TMPro
         {
             base.OnValidate();
 
+            // TMP_Settings may not be loaded yet while prefabs are imported for the first time.
+            // Keep the serialized (already converted) text as is in that case.
+            if (TMP_Settings.instance == null)
+            {
+                return;
+            }
+
             this.SetTextCustom(this._uneditedText);
         }
 #endif

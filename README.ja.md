@@ -17,13 +17,26 @@ TextMeshProは Unity6から UGUI(com.unity.ugui) パッケージに内包され�
 ```
 UnityVer:6000.0.23f1(LTS)
 UGUI:2.0.0
+
+UnityVer:6000.7.1f1(LTS)
+UGUI:2.7.0
 ```
 
-Unity6以前のバージョンでは、`v1.3.0`タグを使用してください。
+Unity6以前のバージョンでは、`v1.3.1`タグを使用してください。
 
-Unity6でも`v1.3.0`をインストールすることは可能ですが、package.json に旧`TextMeshPro v3.0.6`への依存情報が含まれているためおすすめしません。
+Unity6でも`v1.3.1`をインストールすることは可能ですが、package.json に旧`TextMeshPro v3.0.6`への依存情報が含まれているためおすすめしません。
 
 # Changes
+
+## ver 2.2.1
+
+更新 : RubyTextAbstractions v0.3.1。RTL の `BASE_NO_OVERRAP_RUBY_ALIGNMENT` でルビが重なる問題を修正。該当するテキストの表示位置が変わります。
+
+修正 : Unity 6.7 でコンパイルエラー(CS1061)になる問題。Unity 6.7 以降では `Enable RTL Editor` の代わりに Extra Settings の `Text Direction` を使用します。
+
+修正 : Prefab の初回インポート時に `OnValidate()` で `NullReferenceException` が発生する問題。
+
+修正 : デフォルト Preset がある状態で `RubyTextMeshPro` を作成すると、Sorting Order に Sorting Layer ID が設定される問題。
 
 ## ver 2.2
 
@@ -116,9 +129,9 @@ GitHubからインストールをすることが可能です。
 
 Unity > Window > PackageManager > + > Add package from git url... > Add the following
 
-+ `https://github.com/jp-netsis/RubyTextAbstractions.git?path=/RubyTextAbstractions/PackageData#v0.2.0`
++ `https://github.com/jp-netsis/RubyTextAbstractions.git?path=/RubyTextAbstractions/PackageData#v0.3.1`
 
-+ `https://github.com/jp-netsis/RubyTextMeshPro.git?path=/Assets/RubyTextMeshPro#v2.1.0`
++ `https://github.com/jp-netsis/RubyTextMeshPro.git?path=/Assets/RubyTextMeshPro#v2.2.1`
 
 ## 2. Copy Source Only
 
